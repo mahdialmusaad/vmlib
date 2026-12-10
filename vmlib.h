@@ -590,7 +590,7 @@ VM_API void m##neg(m *r, const m *a) { m##mulc(r, a, (t)-1); }
 VM_API t m##length(const m *a) { return (t)vm_sqrt((double)m##dot(a,a)); }\
 VM_API t m##distance(const m *a, const m *b) { m c; m##sub(&c, a, b); return m##length(&c); }\
 VM_API void m##mix(m *r, const m *x, const m *y, t a) { m d; m##mulc(&d, y, a); m##mulc(r, x, 1 - a); m##add(r, r, &d); }\
-VM_API void m##normalize(m *r, const m *a) { t c = (t)1 / m##length(a); m##mulc(r, a, c); }\
+VM_API void m##normalize(m *r, const m *a) { t l = m##length(a); if (l > (t)1.0e-10) m##mulc(r, a, (t)1.0 / l); }\
 VM_API void m##faceforward(m *r, const m *N, const m *i, const m *Nref) { if (m##dot(Nref, i) < (t)0) *r = *N; else m##neg(r, N); }\
 VM_API void m##reflect(m *r, const m *i, const m *n) { t dni2 = m##dot(n, i) * (t)2; m##mulc(r, n, dni2); m##sub(r, i, r); }\
 VM_API void m##refract(m *r, const m *i, const m *n, t eta) { t dni = m##dot(n, i), k = (t)1.0 - eta * eta * ((t)1.0 - dni * dni); if (k < (t)0) m##clr(r); else { t b = eta * dni + (t)vm_sqrt((double)k); m tmp; m##mulc(&tmp, n, b); m##mulc(r, i, eta); m##sub(r, r, &tmp); } }
