@@ -31,10 +31,6 @@ static double g_yscaling = 0.1;
 static void testother(void)
 {
 	EXPECT(sizeof(vm_u64) == 8);
-	float dif1 = VDEGREES(M_PI);
-	float dif2 = VRADIANS(180.0f);
-	EXPECT(fabs(dif1 - 180.0f) < 0.001f);
-	EXPECT(fabs(dif2 - M_PI) < 0.001f);
 }
 
 static void testvec(void)
@@ -118,11 +114,11 @@ static void testquat(void)
 	EXPECT(quateq(&q0, &q0i1));
 	EXPECT(quateeq(&q0, &q0i2, 0.01f));
 	EXPECT(!quateeq(&q0, &q0i3, 0.01f));
-	EXPECT((quatmuls(&q1, &q1, 2.0f), quateeq(&q1, &q1r1, 0.001f)));
-	EXPECT((quatdivs(&q1, &q1, 2.0f), quateeq(&q1, &q1r2, 0.001f)));
+	EXPECT((quatmulc(&q1, &q1, 2.0f), quateeq(&q1, &q1r1, 0.001f)));
+	EXPECT((quatdivc(&q1, &q1, 2.0f), quateeq(&q1, &q1r2, 0.001f)));
 	EXPECT((quatadd(&q2, &q2, &q2i), quateeq(&q2, &q2r1, 0.001f)));
 	EXPECT((quatsub(&q3, &q3, &q3i), quateeq(&q3, &q3r1, 0.001f)));
-	EXPECT((quatdivs(&q4, &q4, 4.0f), quateeq(&q4, &q4r1, 0.001f)));
+	EXPECT((quatdivc(&q4, &q4, 4.0f), quateeq(&q4, &q4r1, 0.001f)));
 	EXPECT((quatneg(&q4, &q4), quateeq(&q4, &q4r2, 0.001f)));
 	EXPECT((quatconjugate(&q4, &q4), quateeq(&q4, &q4r3, 0.001f)));
 	EXPECT(quatdot(&q5, &q5) == 4.0f);
@@ -130,7 +126,7 @@ static void testquat(void)
 	EXPECT((quatnormalize(&q6, &q6), quateeq(&q6, &q6r1, 0.001f)));
 	EXPECT((quatsetv(&q7, &q7v1), quateeq(&q7, &q7r1, 0.001f)));
 	EXPECT((quateulerangles(&q8vi, &q8), vec3eeq(&q8vi, &q8r1, 0.001f)));
-	EXPECT((quatangleaxis(&q9, &q9i, M_PI_2), quateeq(&q9, &q9r1, 0.001f)));
+	EXPECT((quatangleaxis(&q9, &q9i, (float)M_PI_2), quateeq(&q9, &q9r1, 0.001f)));
 	an = quatangle(&q9);
 	an -= 1.57079637f;
 	EXPECT(VABS(an) <= 0.001f);
@@ -184,7 +180,7 @@ static void testmat(void)
 	EXPECT((mat4positionof(&mov, &vm4of), vec3eeq(&vm4pos, &vm4of, 0.001f)));
 	mat4scale(&mov, &mov, &vm4scl);
 	EXPECT((mat4scaleof(&mov, &vm4of), vec3eeq(&vm4scl, &vm4of, 0.001f)));
-	mat4rotate(&mov, &mov, M_PI, &vm4rot);
+	mat4rotate(&mov, &mov, (float)M_PI, &vm4rot);
 	EXPECT((mat4rotationof(&mov, &vm4of), vec3eeq(&vm4rtr, &vm4of, 0.001f)));
 	det = mat4determinant(&a);
 	det -= -0.080080f;

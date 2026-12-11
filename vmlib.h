@@ -146,6 +146,16 @@ typedef long vm_i64;
 # endif
 #endif
 
+#define vm_sqrtf(x) ((float)vm_sqrt((double)(x)))
+
+#define vm_sinf(x) ((float)vm_sin((double)(x)))
+#define vm_cosf(x) ((float)vm_cos((double)(x)))
+#define vm_tanf(x) ((float)vm_tan((double)(x)))
+
+#define vm_asinf(x) ((float)vm_asin((double)(x)))
+#define vm_acosf(x) ((float)vm_acos((double)(x)))
+#define vm_atan2f(x,y) ((float)vm_atan2((double)(x), (double)(y)))
+
 #ifndef M_PI
 # define M_E 2.7182818284590452354
 # define M_LOG2E 1.4426950408889634074
@@ -174,6 +184,7 @@ typedef long vm_i64;
 #define VSTEP(edge,x) (((x) < (edge)) ? 0 : 1)
 #define VRADIANS(deg) ((__typeof__(deg))M_RAD * (deg))
 #define VDEGREES(rad) ((__typeof__(rad))M_DEG * (rad))
+#define VSIGNOF(x) ((__typeof__(x))(x < 0 ? -1 : 1))
 
 /* ---------- Mathematical vectors ---------- */
 
@@ -276,8 +287,9 @@ VM_API void quatneg(quat *r, const quat *q);
 VM_API void quatadd(quat *r, const quat *a, const quat *b);
 VM_API void quatsub(quat *r, const quat *a, const quat *b);
 VM_API void quatmul(quat *r, const quat *a, const quat *b);
-VM_API void quatmuls(quat *r, const quat *q, float s);
-VM_API void quatdivs(quat *r, const quat *q, float s);
+VM_API void quatmulv(vec3 *r, const quat *q, const vec3 *v);
+VM_API void quatmulc(quat *r, const quat *q, float s);
+VM_API void quatdivc(quat *r, const quat *q, float s);
 
 VM_API int quateq(const quat *a, const quat *b);
 VM_API int quateeq(const quat *a, const quat *b, float epsilon);
@@ -605,7 +617,8 @@ VM_API void m##subc(m *r, const m *a, t s) { r->x = a->x - s; r->y = a->y - s; r
 VM_API void m##mul(m *r, const m *a, const m *b) { r->x = a->x * b->x; r->y = a->y * b->y; r->z = a->z * b->z; r->w = a->w * b->w; }\
 VM_API void m##mulc(m *r, const m *a, t s) { r->x = a->x * s; r->y = a->y * s; r->z = a->z * s; r->w = a->w * s; }\
 VM_API void m##div(m *r, const m *a, const m *b) { r->x = a->x / b->x; r->y = a->y / b->y; r->z = a->z / b->z; r->w = a->w / b->w; }\
-VM_API void m##divc(m *r, const m *a, t s) { r->x = a->x / s; r->y = a->y / s; r->z = a->z / s; r->w = a->w / s; }
+VM_API void m##divc(m *r, const m *a, t s) { r->x = a->x / s; r->y = a->y / s; r->z = a->z / s; r->w = a->w / s; }\
+VM_API void m##abs(m *r, const m *a) { r->x = VABS(a->x); r->y = VABS(a->y); r->z = VABS(a->z); r->w = VABS(a->w); }
 #define VM_VEC4F_IMPL(m,t)VM_VEC4_IMPL(m,t)VM_VECF_IMPL(m,t)\
 VM_API int m##eeq(const m *a, const m *b, t epsilon) { t xd = a->x - b->x, yd = a->y - b->y, zd = a->z - b->z, wd = a->w - b->w; return VABS(xd) <= epsilon && VABS(yd) <= epsilon && VABS(zd) <= epsilon && VABS(wd) <= epsilon; }\
 VM_API t m##dot(const m *a, const m *b) { return a->x * b->x + a->y * b->y + a->z * b->z + a->w * b->w; }
@@ -619,7 +632,8 @@ VM_API void m##subc(m *r, const m *a, t s) { r->x = a->x - s; r->y = a->y - s; r
 VM_API void m##mul(m *r, const m *a, const m *b) { r->x = a->x * b->x; r->y = a->y * b->y; r->z = a->z * b->z; }\
 VM_API void m##mulc(m *r, const m *a, t s) { r->x = a->x * s; r->y = a->y * s; r->z = a->z * s; }\
 VM_API void m##div(m *r, const m *a, const m *b) { r->x = a->x / b->x; r->y = a->y / b->y; r->z = a->z / b->z; }\
-VM_API void m##divc(m *r, const m *a, t s) { r->x = a->x / s; r->y = a->y / s; r->z = a->z / s; }
+VM_API void m##divc(m *r, const m *a, t s) { r->x = a->x / s; r->y = a->y / s; r->z = a->z / s; }\
+VM_API void m##abs(m *r, const m *a) { r->x = VABS(a->x); r->y = VABS(a->y); r->z = VABS(a->z); }
 #define VM_VEC3F_IMPL(m,t)VM_VEC3_IMPL(m,t)VM_VECF_IMPL(m,t)\
 VM_API int m##eeq(const m *a, const m *b, t epsilon) { t xd = a->x - b->x, yd = a->y - b->y, zd = a->z - b->z; return VABS(xd) <= epsilon && VABS(yd) <= epsilon && VABS(zd) <= epsilon; }\
 VM_API void m##cross(m *r, const m *a, const m *b) { m##set(r, a->y*b->z - a->z*b->y, a->z*b->x - a->x*b->z, a->x*b->y - a->y*b->x); }\
@@ -634,7 +648,8 @@ VM_API void m##subc(m *r, const m *a, t s) { r->x = a->x - s; r->y = a->y - s; }
 VM_API void m##mul(m *r, const m *a, const m *b) { r->x = a->x * b->x; r->y = a->y * b->y; }\
 VM_API void m##mulc(m *r, const m *a, t s) { r->x = a->x * s; r->y = a->y * s; }\
 VM_API void m##div(m *r, const m *a, const m *b) { r->x = a->x / b->x; r->y = a->y / b->y; }\
-VM_API void m##divc(m *r, const m *a, t s) { r->x = a->x / s; r->y = a->y / s; }
+VM_API void m##divc(m *r, const m *a, t s) { r->x = a->x / s; r->y = a->y / s; }\
+VM_API void m##abs(m *r, const m *a) { r->x = VABS(a->x); r->y = VABS(a->y); }
 #define VM_VEC2F_IMPL(m,t)VM_VEC2_IMPL(m,t)VM_VECF_IMPL(m,t)\
 VM_API int m##eeq(const m *a, const m *b, t epsilon) { t xd = a->x - b->x, yd = a->y - b->y; return VABS(xd) <= epsilon && VABS(yd) <= epsilon; }\
 VM_API t m##dot(const m *a, const m *b) { return a->x * b->x + a->y * b->y; }
@@ -660,8 +675,8 @@ VM_API void quatsetv(quat *q, const vec3 *v)
 {
 	vec3 c, s, h;
 	vec3mulc(&h, v, 0.5f);
-	vec3set(&c, vm_cos(h.x), vm_cos(h.y), vm_cos(h.z));
-	vec3set(&s, vm_sin(h.x), vm_sin(h.y), vm_sin(h.z));
+	vec3set(&c, vm_cosf(h.x), vm_cosf(h.y), vm_cosf(h.z));
+	vec3set(&s, vm_sinf(h.x), vm_sinf(h.y), vm_sinf(h.z));
 	q->x = s.x * c.y * c.z - c.x * s.y * s.z;
 	q->y = c.x * s.y * c.z + s.x * c.y * s.z;
 	q->z = c.x * c.y * s.z - s.x * s.y * c.z;
@@ -680,8 +695,18 @@ VM_API void quatmul(quat *r, const quat *a, const quat *b)
 	float w = a->w * b->w - a->x * b->x - a->y * b->y - a->z * b->z;
 	r->x = x; r->y = y; r->z = z; r->w = w;
 }
-VM_API void quatmuls(quat *r, const quat *q, float s) { vec4mulc(&r->v, &q->v, s); }
-VM_API void quatdivs(quat *r, const quat *q, float s) { vec4divc(&r->v, &q->v, s); }
+VM_API void quatmulv(vec3 *r, const quat *q, const vec3 *v)
+{
+	vec3 uv, uuv;
+	vec3cross(&uv, &q->xyz, v);
+	vec3cross(&uuv, &q->xyz, &uv);
+	vec3mulc(r, &uv, q->w);
+	vec3add(r, r, &uuv);
+	vec3mulc(r, r, 2.0f);
+	vec3add(r, r, v);
+}
+VM_API void quatmulc(quat *r, const quat *q, float s) { vec4mulc(&r->v, &q->v, s); }
+VM_API void quatdivc(quat *r, const quat *q, float s) { vec4divc(&r->v, &q->v, s); }
 
 VM_API int quateq(const quat *a, const quat *b) { return vec4eq(&a->v, &b->v); }
 VM_API int quateeq(const quat *a, const quat *b, float epsilon) { return vec4eeq(&a->v, &b->v, epsilon); }
@@ -693,22 +718,22 @@ VM_API void quatnormalize(quat *r, const quat *q) { vec4normalize(&r->v, &q->v);
 
 VM_API float quatpitch(const quat *q)
 {
-	return (float)vm_atan2(
-		(double)(2.0f * (q->y * q->z + q->w * q->x)),
-		(double)(q->w * q->w - q->x * q->x - q->y * q->y + q->z * q->z)
+	return vm_atan2f(
+		2.0f * (q->y * q->z + q->w * q->x),
+		q->w * q->w - q->x * q->x - q->y * q->y + q->z * q->z
 	);
 }
 VM_API float quatroll(const quat *q)
 {
-	return (float)vm_atan2(
-		(double)(2.0f * (q->x * q->y + q->w * q->z)),
-		(double)(q->w * q->w + q->x * q->x - q->y * q->y - q->z * q->z)
+	return vm_atan2f(
+		2.0f * (q->x * q->y + q->w * q->z),
+		q->w * q->w + q->x * q->x - q->y * q->y - q->z * q->z
 	);
 }
 VM_API float quatyaw(const quat *q)
 {
 	double r = (double)(-2.0f * (q->x * q->z - q->w * q->y));
-	return (float)vm_asin(VCLAMP(r, -1.0, 1.0));
+	return vm_asinf(VCLAMP(r, -1.0, 1.0));
 }
 
 VM_API void quateulerangles(vec3 *eulerres, const quat *q)
@@ -720,16 +745,16 @@ VM_API void quateulerangles(vec3 *eulerres, const quat *q)
 VM_API float quatangle(const quat *q)
 {
 	float a;
-	if (VABS(q->w) <= 0.87758256f) return vm_acos(q->w) * 2.0f;
-	a = vm_asin(vm_sqrt(vec3dot(&q->xyz, &q->xyz))) * 2.0f;
-	return q->w < 0.0f ? M_PI * 2.0f - a : a;
+	if (VABS(q->w) <= 0.87758256f) return vm_acosf(q->w) * 2.0f;
+	a = vm_asinf(vm_sqrtf(vec3dot(&q->xyz, &q->xyz))) * 2.0f;
+	return q->w < 0.0f ? (float)M_PI * 2.0f - a : a;
 }
 VM_API void quataxis(const quat *q, vec3 *v)
 {
 	float s = 1.0f - q->w * q->w;
 	if (s <= 0.0f) vec3set(v, 0.0f, 0.0f, 1.0f);
 	else {
-		s = 1.0f / vm_sqrt(s);
+		s = 1.0f / vm_sqrtf(s);
 		vec3set(v, q->x * s, q->y * s, q->z * s);
 	}
 }
@@ -737,8 +762,8 @@ VM_API void quatangleaxis(quat *r, const vec3 *v, float rad)
 {
 	vec3 ra;
 	float h = rad * 0.5f;
-	vec3mulc(&ra, v, (float)vm_cos(h));
-	quatset(r, ra.x, ra.y, ra.z, (float)vm_sin(h));
+	vec3mulc(&ra, v, vm_cosf(h));
+	quatset(r, ra.x, ra.y, ra.z, vm_sinf(h));
 }
 VM_API void quatrotate(vec3 *torot, const quat *q)
 {
@@ -889,7 +914,7 @@ VM_API float mat4determinant(const mat4 *m)
 VM_API void mat4transpose(mat4 *r, const mat4 *m)
 {
 	int i, j;
-	mat4 tmp;
+	mat4 tmp = MAT4S(0.0f);
 	for (i = 0; i < 4; ++i) for (j = 0; j < 4; ++j) tmp.n[i][j] = m->n[j][i];
 	*r = tmp;
 }
@@ -986,8 +1011,8 @@ VM_API void mat4translate(mat4 *r, const mat4 *m, const vec3 *v)
 }
 VM_API void mat4rotate(mat4 *r, const mat4 *m, float radians, const vec3 *v)
 {
-	float c = (float)vm_cos((double)radians);
-	float s = (float)vm_sin((double)radians);
+	float c = vm_cosf(radians);
+	float s = vm_sinf(radians);
 
 	mat4 tmp;
 	vec3 axis, t;
@@ -1049,17 +1074,17 @@ VM_API void mat4rotationof(const mat4 *r, vec3 *v)
 	mat4 *m = &ms;
 	for (int i = 0; i < 16; ++i) m->d[i] = r->d[i] / r->d[15];
 
-	v->y = vm_asin(VCLAMP(-m->n[0][2], -1.0f, 1.0f));
+	v->y = vm_asinf(VCLAMP(-m->n[0][2], -1.0f, 1.0f));
 
 	if (VABS(v->y) < 1.0f) {
-		v->x = vm_atan2(m->n[1][2], m->n[2][2]);
-		v->z = vm_atan2(m->n[0][1], m->n[0][0]);
+		v->x = vm_atan2f(m->n[1][2], m->n[2][2]);
+		v->z = vm_atan2f(m->n[0][1], m->n[0][0]);
 	} else {
-		v->x = vm_atan2(-m->n[2][0], m->n[1][1]);
+		v->x = vm_atan2f(-m->n[2][0], m->n[1][1]);
 		v->z = 0.0f;
 	}
 
-	vec3mulc(v, v, M_DEG);
+	vec3mulc(v, v, (float)M_DEG);
 }
 VM_API void mat4scaleof(const mat4 *m, vec3 *v)
 {
@@ -1083,7 +1108,7 @@ VM_API void mat4lookat(mat4 *m, const vec3 *campos, const vec3 *targetpos, const
 }
 VM_API void mat4perspective(mat4 *m, float fovy, float aspect, float znear, float zfar)
 {
-	float t = (float)vm_tan((double)fovy * 0.5), r = zfar - znear;
+	float t = vm_tanf(fovy * 0.5f), r = zfar - znear;
 	mat4sets(m, 0);
 	m->n[0][0] = 1.0f / (aspect * t);
 	m->n[1][1] = 1.0f / t;
