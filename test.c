@@ -133,8 +133,8 @@ static void testquat(void)
 	an -= 1.57079637f;
 	EXPECT(VABS(an) <= 0.001f);
 	EXPECT((quatmul(&q10, &q10, &q10i1), quateeq(&q10, &q10r1, 0.001f)));
-	EXPECT((quataxis(&q11, &q11ri), vec3eq(&q11ri, &q11r1)));
-	EXPECT((quataxis(&q11i, &q11ri), vec3eeq(&q11ri, &q11r2, 0.001f)));
+	EXPECT((quataxis(&q11ri, &q11), vec3eq(&q11ri, &q11r1)));
+	EXPECT((quataxis(&q11ri, &q11i), vec3eeq(&q11ri, &q11r2, 0.001f)));
 }
 
 static void testmat(void)

@@ -206,39 +206,39 @@ VM_VECDEF(ivec, int)
 VM_VECDEF(uvec, unsigned)
 
 #define VM_VEC_DEF(m,t)\
-VM_API void m##clr(m *a);\
-VM_API void m##sets(m *a, t s);\
-VM_API void m##add(m *r, const m *a, const m *b);\
-VM_API void m##addc(m *r, const m *a, t s);\
-VM_API void m##sub(m *r, const m *a, const m *b);\
-VM_API void m##subc(m *r, const m *a, t s);\
-VM_API void m##mul(m *r, const m *a, const m *b);\
-VM_API void m##mulc(m *r, const m *a, t s);\
-VM_API void m##div(m *r, const m *a, const m *b);\
-VM_API void m##divc(m *r, const m *a, t s);\
+VM_API m *m##clr(m *a);\
+VM_API m *m##sets(m *a, t s);\
+VM_API m *m##add(m *r, const m *a, const m *b);\
+VM_API m *m##addc(m *r, const m *a, t s);\
+VM_API m *m##sub(m *r, const m *a, const m *b);\
+VM_API m *m##subc(m *r, const m *a, t s);\
+VM_API m *m##mul(m *r, const m *a, const m *b);\
+VM_API m *m##mulc(m *r, const m *a, t s);\
+VM_API m *m##div(m *r, const m *a, const m *b);\
+VM_API m *m##divc(m *r, const m *a, t s);\
 VM_API int m##eq(const m *a, const m *b);
 #define VM_VECS_DEF(m,t)VM_VEC_DEF(m,t)\
-VM_API void m##neg(m *r, const m *a);\
-VM_API void m##abs(m *r, const m *a);
+VM_API m *m##neg(m *r, const m *a);\
+VM_API m *m##abs(m *r, const m *a);
 #define VM_VECF_DEF(m,t)VM_VEC_DEF(m,t)\
 VM_API int m##eeq(const m *a, const m *b, t epsilon);\
 VM_API t m##length(const m *a);\
 VM_API t m##distance(const m *a, const m *b);\
 VM_API t m##dot(const m *a, const m *b);\
-VM_API void m##mix(m *r, const m *x, const m *y, t a);\
-VM_API void m##normalize(m *r, const m *a);\
-VM_API void m##faceforward(m *r, const m *N, const m *i, const m *Nref);\
-VM_API void m##reflect(m *r, const m *i, const m *n);\
-VM_API void m##refract(m *r, const m *i, const m *n, t eta);
+VM_API m *m##mix(m *r, const m *x, const m *y, t a);\
+VM_API m *m##normalize(m *r, const m *a);\
+VM_API m *m##faceforward(m *r, const m *N, const m *i, const m *Nref);\
+VM_API m *m##reflect(m *r, const m *i, const m *n);\
+VM_API m *m##refract(m *r, const m *i, const m *n, t eta);
 
-#define VM_VEC4_SET(m,t) VM_API void m##set(m *a, t x, t y, t z, t w);
-#define VM_VEC3_SET(m,t) VM_API void m##set(m *a, t x, t y, t z);
-#define VM_VEC2_SET(m,t) VM_API void m##set(m *a, t x, t y);
+#define VM_VEC4_SET(m,t) VM_API m *m##set(m *a, t x, t y, t z, t w);
+#define VM_VEC3_SET(m,t) VM_API m *m##set(m *a, t x, t y, t z);
+#define VM_VEC2_SET(m,t) VM_API m *m##set(m *a, t x, t y);
 
 #define VM_VEC4F_DEF(m,t)VM_VEC4_SET(m,t)VM_VECF_DEF(m,t)
 #define VM_VEC4_DEF(m,t)VM_VEC4_SET(m,t)VM_VEC_DEF(m,t)
 #define VM_VEC4S_DEF(m,t)VM_VEC4_SET(m,t)VM_VECS_DEF(m,t)
-#define VM_VEC3F_DEF(m,t)VM_VEC3_SET(m,t)VM_VECF_DEF(m,t) VM_API void m##cross(m *r, const m *a, const m *b);
+#define VM_VEC3F_DEF(m,t)VM_VEC3_SET(m,t)VM_VECF_DEF(m,t) VM_API m *m##cross(m *r, const m *a, const m *b);
 #define VM_VEC3_DEF(m,t)VM_VEC3_SET(m,t)VM_VEC_DEF(m,t)
 #define VM_VEC3S_DEF(m,t)VM_VEC3_SET(m,t)VM_VECS_DEF(m,t)
 #define VM_VEC2F_DEF(m,t)VM_VEC2_SET(m,t)VM_VECF_DEF(m,t)
@@ -322,37 +322,37 @@ VM_PACK_START(4)
 typedef union quat { float d[4]; vec4 v; struct { union { struct { float x, y, z; }; vec3 xyz; }; float w; }; } VM_PACK_MID(4) quat;
 VM_PACK_END
 
-VM_API void quatset(quat *q, float x, float y, float z, float w);
-VM_API void quatseta(quat *q, float x, float y, float z);
-VM_API void quatsetv(quat *q, const vec3 *v);
-VM_API void quatclr(quat *q);
+VM_API quat *quatset(quat *q, float x, float y, float z, float w);
+VM_API quat *quatseta(quat *q, float x, float y, float z);
+VM_API quat *quatsetv(quat *q, const vec3 *v);
+VM_API quat *quatclr(quat *q);
 
-VM_API void quatneg(quat *r, const quat *q);
-VM_API void quatadd(quat *r, const quat *a, const quat *b);
-VM_API void quatsub(quat *r, const quat *a, const quat *b);
-VM_API void quatmul(quat *r, const quat *a, const quat *b);
-VM_API void quatmulv(vec3 *r, const quat *q, const vec3 *v);
-VM_API void quatmulc(quat *r, const quat *q, float s);
-VM_API void quatdivc(quat *r, const quat *q, float s);
+VM_API quat *quatneg(quat *r, const quat *q);
+VM_API quat *quatadd(quat *r, const quat *a, const quat *b);
+VM_API quat *quatsub(quat *r, const quat *a, const quat *b);
+VM_API quat *quatmul(quat *r, const quat *a, const quat *b);
+VM_API vec3 *quatmulv(vec3 *r, const quat *q, const vec3 *v);
+VM_API quat *quatmulc(quat *r, const quat *q, float s);
+VM_API quat *quatdivc(quat *r, const quat *q, float s);
 
 VM_API int quateq(const quat *a, const quat *b);
 VM_API int quateeq(const quat *a, const quat *b, float epsilon);
 
-VM_API void quatconjugate(quat *r, const quat *q);
+VM_API quat *quatconjugate(quat *r, const quat *q);
 VM_API float quatdot(const quat *a, const quat *b);
 VM_API float quatlen(const quat *q);
-VM_API void quatnormalize(quat *r, const quat *q);
-VM_API void quatinverse(quat *r, const quat *q);
+VM_API quat *quatnormalize(quat *r, const quat *q);
+VM_API quat *quatinverse(quat *r, const quat *q);
 
 VM_API float quatpitch(const quat *q);
 VM_API float quatroll(const quat *q);
 VM_API float quatyaw(const quat *q);
 
-VM_API void quateulerangles(vec3 *eulerres, const quat *q);
+VM_API vec3 *quateulerangles(vec3 *eulerres, const quat *q);
 VM_API float quatangle(const quat *q);
-VM_API void quataxis(const quat *q, vec3 *v);
-VM_API void quatangleaxis(quat *r, const vec3 *v, float rad);
-VM_API void quatrotate(vec3 *torot, const quat *q);
+VM_API vec3 *quataxis(vec3 *axis, const quat *q);
+VM_API quat *quatangleaxis(quat *r, const vec3 *v, float rad);
+VM_API vec3 *quatrotate(vec3 *torot, const quat *q);
 
 #if VM_CVER == 198900L
 # define QUATW(x, y, z, w) {{ x, y, z, w }}
@@ -391,64 +391,64 @@ typedef mat4 mat4x4;
 #define MAT4I MAT4S(1.f)
 
 /* Set diagonal of matrix to s and others to 0. */
-VM_API void mat4sets(mat4 *r, float s);
+VM_API mat4 *mat4sets(mat4 *r, float s);
 /* Set matrix components using vectors. */
-VM_API void mat4setv(mat4 *r, const vec4 *a, const vec4 *b, const vec4 *c, const vec4 *d);
+VM_API mat4 *mat4setv(mat4 *r, const vec4 *a, const vec4 *b, const vec4 *c, const vec4 *d);
 /* Set m to identity matrix, i.e. mat4sets(m, 1.0f). */
-VM_API void mat4clr(mat4 *m);
+VM_API mat4 *mat4clr(mat4 *m);
 
 /* Component-wise addition of a and b into r. */
-VM_API void mat4add(mat4 *r, const mat4 *a, const mat4 *b);
+VM_API mat4 *mat4add(mat4 *r, const mat4 *a, const mat4 *b);
 /* Component-wise addition of a with scalar s into r. */
-VM_API void mat4addc(mat4 *r, const mat4 *m, float s);
+VM_API mat4 *mat4addc(mat4 *r, const mat4 *m, float s);
 /* Component-wise subtraction of a and b into r. */
-VM_API void mat4sub(mat4 *r, const mat4 *a, const mat4 *b);
+VM_API mat4 *mat4sub(mat4 *r, const mat4 *a, const mat4 *b);
 /* Component-wise subtraction of a with scalar s into r. */
-VM_API void mat4subc(mat4 *r, const mat4 *m, float s);
+VM_API mat4 *mat4subc(mat4 *r, const mat4 *m, float s);
 /* Perform linear algebraic matrix multiplication of a with b into r. */
-VM_API void mat4mul(mat4 *r, const mat4 *a, const mat4 *b);
+VM_API mat4 *mat4mul(mat4 *r, const mat4 *a, const mat4 *b);
 /* Component-wise multiplication of a with scalar s into r. */
-VM_API void mat4mulc(mat4 *r, const mat4 *m, float s);
+VM_API mat4 *mat4mulc(mat4 *r, const mat4 *m, float s);
 /* Perform linear algebraic matrix division of a with b into r. */
-VM_API void mat4div(mat4 *r, const mat4 *a, const mat4 *b);
+VM_API mat4 *mat4div(mat4 *r, const mat4 *a, const mat4 *b);
 /* Component-wise division of a with scalar s into r. */
-VM_API void mat4divc(mat4 *r, const mat4 *m, float s);
+VM_API mat4 *mat4divc(mat4 *r, const mat4 *m, float s);
 /* Returns whether every component in a equals (with margin) to the corresponding component in b. */
 VM_API int mat4eq(const mat4 *a, const mat4 *b, float epsilon);
 
 /* Component-wise multiplication of a and b into r. */
-VM_API void mat4compmult(mat4 *r, const mat4 *a, const mat4 *b);
+VM_API mat4 *mat4compmult(mat4 *r, const mat4 *a, const mat4 *b);
 /* Component-wise division of a and b into r. */
-VM_API void mat4compdiv(mat4 *r, const mat4 *a, const mat4 *b);
+VM_API mat4 *mat4compdiv(mat4 *r, const mat4 *a, const mat4 *b);
 /* Perform linear algebraic matrix multiplication of c (as if a 1-column matrix) with vr (as if a 1-row matrix) into r. */
-VM_API void mat4outerproduct(mat4 *r, const vec4 *c, const vec4 *vr);
+VM_API mat4 *mat4outerproduct(mat4 *r, const vec4 *c, const vec4 *vr);
 /* Calculate determinant of m. */
 VM_API float mat4determinant(const mat4 *m);
 /* Put transpose of m into r. */
-VM_API void mat4transpose(mat4 *r, const mat4 *m);
+VM_API mat4 *mat4transpose(mat4 *r, const mat4 *m);
 /* Calculates scary inverse of m into r. */
-VM_API void mat4inverse(mat4 *r, const mat4 *m);
+VM_API mat4 *mat4inverse(mat4 *r, const mat4 *m);
 
 /* Move matrix m by v. */
-VM_API void mat4translate(mat4 *r, const mat4 *m, const vec3 *v);
+VM_API mat4 *mat4translate(mat4 *r, const mat4 *m, const vec3 *v);
 /* Rotate matrix m around the axis v by radians angle. */
-VM_API void mat4rotate(mat4 *r, const mat4 *m, float radians, const vec3 *v);
+VM_API mat4 *mat4rotate(mat4 *r, const mat4 *m, float radians, const vec3 *v);
 /* Scale matrix m by v. */
-VM_API void mat4scale(mat4 *r, const mat4 *m, const vec3 *v);
+VM_API mat4 *mat4scale(mat4 *r, const mat4 *m, const vec3 *v);
 
 /* Get position of matrix m into v. */
-VM_API void mat4positionof(const mat4 *m, vec3 *v);
+VM_API vec3 *mat4positionof(const mat4 *m, vec3 *v);
 /* Get Euler rotation of matrix m into v. */
-VM_API void mat4rotationof(const mat4 *m, vec3 *v);
+VM_API vec3 *mat4rotationof(const mat4 *m, vec3 *v);
 /* Get scale of matrix m into v. */
-VM_API void mat4scaleof(const mat4 *m, vec3 *v);
+VM_API vec3 *mat4scaleof(const mat4 *m, vec3 *v);
 
 /* Create a view matrix m that looks at a target. */
-VM_API void mat4lookat(mat4 *m, const vec3 *campos, const vec3 *targetpos, const vec3 *up);
+VM_API mat4 *mat4lookat(mat4 *m, const vec3 *campos, const vec3 *targetpos, const vec3 *up);
 /* Create a perspective projection matrix m, where distant objects appear smaller (depth). */
-VM_API void mat4perspective(mat4 *m, float fovy, float aspect, float znear, float zfar);
+VM_API mat4 *mat4perspective(mat4 *m, float fovy, float aspect, float znear, float zfar);
 /* Create an orthographic projection matrix m, where objects always maintain their size. */
-VM_API void mat4orthographic(mat4 *m, float left, float right, float bottom, float top, float znear, float zfar);
+VM_API mat4 *mat4orthographic(mat4 *m, float left, float right, float bottom, float top, float znear, float zfar);
 
 /* ---------- Random number generation ---------- */
 
@@ -640,66 +640,66 @@ static VM_ATTRIBCONST double vm_atan2(double y, double x)
 /* ---------- Mathematical vectors ---------- */
 
 #define VM_VEC_IMPL(m,t)\
-VM_API void m##clr(m *a) { m##sets(a, 0); }\
+VM_API m *m##clr(m *a) { m##sets(a, 0); return a; }\
 VM_API int m##eq(const m *a, const m *b) { return vm_memcmp(a, b, sizeof *a) == 0; }
 #define VM_VECF_IMPL(m,t)\
 VM_API t m##length(const m *a) { return (t)vm_sqrt((double)m##dot(a,a)); }\
 VM_API t m##distance(const m *a, const m *b) { m c; m##sub(&c, a, b); return m##length(&c); }\
-VM_API void m##mix(m *r, const m *x, const m *y, t a) { m d; m##mulc(&d, y, a); m##mulc(r, x, 1 - a); m##add(r, r, &d); }\
-VM_API void m##normalize(m *r, const m *a) { t l = m##length(a); if (l > (t)1.0e-10) m##mulc(r, a, (t)1.0 / l); }\
-VM_API void m##faceforward(m *r, const m *N, const m *i, const m *Nref) { if (m##dot(Nref, i) < (t)0) *r = *N; else m##neg(r, N); }\
-VM_API void m##reflect(m *r, const m *i, const m *n) { t dni2 = m##dot(n, i) * (t)2; m##mulc(r, n, dni2); m##sub(r, i, r); }\
-VM_API void m##refract(m *r, const m *i, const m *n, t eta) { t dni = m##dot(n, i), k = (t)1.0 - eta * eta * ((t)1.0 - dni * dni); if (k < (t)0) m##clr(r); else { t b = eta * dni + (t)vm_sqrt((double)k); m tmp; m##mulc(&tmp, n, b); m##mulc(r, i, eta); m##sub(r, r, &tmp); } }
+VM_API m *m##mix(m *r, const m *x, const m *y, t a) { m d; m##mulc(&d, y, a); m##mulc(r, x, 1 - a); m##add(r, r, &d); return r; }\
+VM_API m *m##normalize(m *r, const m *a) { t l = m##length(a); if (l > (t)1.0e-10) { m##mulc(r, a, (t)1.0 / l); } return r; }\
+VM_API m *m##faceforward(m *r, const m *N, const m *i, const m *Nref) { if (m##dot(Nref, i) < (t)0) { *r = *N; } else { m##neg(r, N); } return r; }\
+VM_API m *m##reflect(m *r, const m *i, const m *n) { t dni2 = m##dot(n, i) * (t)2; m##mulc(r, n, dni2); m##sub(r, i, r); return r; }\
+VM_API m *m##refract(m *r, const m *i, const m *n, t eta) { t dni = m##dot(n, i), k = (t)1.0 - eta * eta * ((t)1.0 - dni * dni); if (k < (t)0) { m##clr(r); } else { t b = eta * dni + (t)vm_sqrt((double)k); m tmp; m##mulc(&tmp, n, b); m##mulc(r, i, eta); m##sub(r, r, &tmp); } return r; }
 
 #define VM_VEC4_IMPL(m,t)VM_VEC_IMPL(m,t)\
-VM_API void m##set(m *a, t x, t y, t z, t w) { a->x = x; a->y = y; a->z = z; a->w = w; }\
-VM_API void m##sets(m *a, t s) { a->x = a->y = a->z = a->w = s; }\
-VM_API void m##add(m *r, const m *a, const m *b) { r->x = a->x + b->x; r->y = a->y + b->y; r->z = a->z + b->z; r->w = a->w + b->w; }\
-VM_API void m##addc(m *r, const m *a, t s) { r->x = a->x + s; r->y = a->y + s; r->z = a->z + s; r->w = a->w + s; }\
-VM_API void m##sub(m *r, const m *a, const m *b) { r->x = a->x - b->x; r->y = a->y - b->y; r->z = a->z - b->z; r->w = a->w - b->w; }\
-VM_API void m##subc(m *r, const m *a, t s) { r->x = a->x - s; r->y = a->y - s; r->z = a->z - s; r->w = a->w - s; }\
-VM_API void m##mul(m *r, const m *a, const m *b) { r->x = a->x * b->x; r->y = a->y * b->y; r->z = a->z * b->z; r->w = a->w * b->w; }\
-VM_API void m##mulc(m *r, const m *a, t s) { r->x = a->x * s; r->y = a->y * s; r->z = a->z * s; r->w = a->w * s; }\
-VM_API void m##div(m *r, const m *a, const m *b) { r->x = a->x / b->x; r->y = a->y / b->y; r->z = a->z / b->z; r->w = a->w / b->w; }\
-VM_API void m##divc(m *r, const m *a, t s) { r->x = a->x / s; r->y = a->y / s; r->z = a->z / s; r->w = a->w / s; }
+VM_API m *m##set(m *a, t x, t y, t z, t w) { a->x = x; a->y = y; a->z = z; a->w = w; return a; }\
+VM_API m *m##sets(m *a, t s) { a->x = a->y = a->z = a->w = s; return a; }\
+VM_API m *m##add(m *r, const m *a, const m *b) { r->x = a->x + b->x; r->y = a->y + b->y; r->z = a->z + b->z; r->w = a->w + b->w; return r; }\
+VM_API m *m##addc(m *r, const m *a, t s) { r->x = a->x + s; r->y = a->y + s; r->z = a->z + s; r->w = a->w + s; return r; }\
+VM_API m *m##sub(m *r, const m *a, const m *b) { r->x = a->x - b->x; r->y = a->y - b->y; r->z = a->z - b->z; r->w = a->w - b->w; return r; }\
+VM_API m *m##subc(m *r, const m *a, t s) { r->x = a->x - s; r->y = a->y - s; r->z = a->z - s; r->w = a->w - s; return r; }\
+VM_API m *m##mul(m *r, const m *a, const m *b) { r->x = a->x * b->x; r->y = a->y * b->y; r->z = a->z * b->z; r->w = a->w * b->w; return r; }\
+VM_API m *m##mulc(m *r, const m *a, t s) { r->x = a->x * s; r->y = a->y * s; r->z = a->z * s; r->w = a->w * s; return r; }\
+VM_API m *m##div(m *r, const m *a, const m *b) { r->x = a->x / b->x; r->y = a->y / b->y; r->z = a->z / b->z; r->w = a->w / b->w; return r; }\
+VM_API m *m##divc(m *r, const m *a, t s) { r->x = a->x / s; r->y = a->y / s; r->z = a->z / s; r->w = a->w / s; return r; }
 #define VM_VEC4S_IMPL(m,t)VM_VEC4_IMPL(m,t)\
-VM_API void m##neg(m *r, const m *a) { r->x = -a->x; r->y = -a->y; r->z = -a->z; r->w = -a->w; }\
-VM_API void m##abs(m *r, const m *a) { r->x = VABS(a->x); r->y = VABS(a->y); r->z = VABS(a->z); r->w = VABS(a->w); }
+VM_API m *m##neg(m *r, const m *a) { r->x = -a->x; r->y = -a->y; r->z = -a->z; r->w = -a->w; return r; }\
+VM_API m *m##abs(m *r, const m *a) { r->x = VABS(a->x); r->y = VABS(a->y); r->z = VABS(a->z); r->w = VABS(a->w); return r; }
 #define VM_VEC4F_IMPL(m,t)VM_VEC4S_IMPL(m,t)VM_VECF_IMPL(m,t)\
 VM_API int m##eeq(const m *a, const m *b, t epsilon) { t xd = a->x - b->x, yd = a->y - b->y, zd = a->z - b->z, wd = a->w - b->w; return VABS(xd) <= epsilon && VABS(yd) <= epsilon && VABS(zd) <= epsilon && VABS(wd) <= epsilon; }\
 VM_API t m##dot(const m *a, const m *b) { return a->x * b->x + a->y * b->y + a->z * b->z + a->w * b->w; }
 #define VM_VEC3_IMPL(m,t)VM_VEC_IMPL(m,t)\
-VM_API void m##set(m *a, t x, t y, t z) { a->x = x; a->y = y; a->z = z; }\
-VM_API void m##sets(m *a, t s) { a->x = a->y = a->z = s; }\
-VM_API void m##add(m *r, const m *a, const m *b) { r->x = a->x + b->x; r->y = a->y + b->y; r->z = a->z + b->z; }\
-VM_API void m##addc(m *r, const m *a, t s) { r->x = a->x + s; r->y = a->y + s; r->z = a->z + s; }\
-VM_API void m##sub(m *r, const m *a, const m *b) { r->x = a->x - b->x; r->y = a->y - b->y; r->z = a->z - b->z; }\
-VM_API void m##subc(m *r, const m *a, t s) { r->x = a->x - s; r->y = a->y - s; r->z = a->z - s; }\
-VM_API void m##mul(m *r, const m *a, const m *b) { r->x = a->x * b->x; r->y = a->y * b->y; r->z = a->z * b->z; }\
-VM_API void m##mulc(m *r, const m *a, t s) { r->x = a->x * s; r->y = a->y * s; r->z = a->z * s; }\
-VM_API void m##div(m *r, const m *a, const m *b) { r->x = a->x / b->x; r->y = a->y / b->y; r->z = a->z / b->z; }\
-VM_API void m##divc(m *r, const m *a, t s) { r->x = a->x / s; r->y = a->y / s; r->z = a->z / s; }
+VM_API m *m##set(m *a, t x, t y, t z) { a->x = x; a->y = y; a->z = z; return a; }\
+VM_API m *m##sets(m *a, t s) { a->x = a->y = a->z = s; return a; }\
+VM_API m *m##add(m *r, const m *a, const m *b) { r->x = a->x + b->x; r->y = a->y + b->y; r->z = a->z + b->z; return r; }\
+VM_API m *m##addc(m *r, const m *a, t s) { r->x = a->x + s; r->y = a->y + s; r->z = a->z + s; return r; }\
+VM_API m *m##sub(m *r, const m *a, const m *b) { r->x = a->x - b->x; r->y = a->y - b->y; r->z = a->z - b->z; return r; }\
+VM_API m *m##subc(m *r, const m *a, t s) { r->x = a->x - s; r->y = a->y - s; r->z = a->z - s; return r; }\
+VM_API m *m##mul(m *r, const m *a, const m *b) { r->x = a->x * b->x; r->y = a->y * b->y; r->z = a->z * b->z; return r; }\
+VM_API m *m##mulc(m *r, const m *a, t s) { r->x = a->x * s; r->y = a->y * s; r->z = a->z * s; return r; }\
+VM_API m *m##div(m *r, const m *a, const m *b) { r->x = a->x / b->x; r->y = a->y / b->y; r->z = a->z / b->z; return r; }\
+VM_API m *m##divc(m *r, const m *a, t s) { r->x = a->x / s; r->y = a->y / s; r->z = a->z / s; return r; }
 #define VM_VEC3S_IMPL(m,t)VM_VEC3_IMPL(m,t)\
-VM_API void m##neg(m *r, const m *a) { r->x = -a->x; r->y = -a->y; r->z = -a->z; }\
-VM_API void m##abs(m *r, const m *a) { r->x = VABS(a->x); r->y = VABS(a->y); r->z = VABS(a->z); }
+VM_API m *m##neg(m *r, const m *a) { r->x = -a->x; r->y = -a->y; r->z = -a->z; return r; }\
+VM_API m *m##abs(m *r, const m *a) { r->x = VABS(a->x); r->y = VABS(a->y); r->z = VABS(a->z); return r; }
 #define VM_VEC3F_IMPL(m,t)VM_VEC3S_IMPL(m,t)VM_VECF_IMPL(m,t)\
 VM_API int m##eeq(const m *a, const m *b, t epsilon) { t xd = a->x - b->x, yd = a->y - b->y, zd = a->z - b->z; return VABS(xd) <= epsilon && VABS(yd) <= epsilon && VABS(zd) <= epsilon; }\
-VM_API void m##cross(m *r, const m *a, const m *b) { m##set(r, a->y*b->z - a->z*b->y, a->z*b->x - a->x*b->z, a->x*b->y - a->y*b->x); }\
+VM_API m *m##cross(m *r, const m *a, const m *b) { m##set(r, a->y*b->z - a->z*b->y, a->z*b->x - a->x*b->z, a->x*b->y - a->y*b->x); return r; }\
 VM_API t m##dot(const m *a, const m *b) { return a->x * b->x + a->y * b->y + a->z * b->z; }
 #define VM_VEC2_IMPL(m,t)VM_VEC_IMPL(m,t)\
-VM_API void m##set(m *a, t x, t y) { a->x = x; a->y = y; }\
-VM_API void m##sets(m *a, t s) { a->x = a->y = s; }\
-VM_API void m##add(m *r, const m *a, const m *b) { r->x = a->x + b->x; r->y = a->y + b->y; }\
-VM_API void m##addc(m *r, const m *a, t s) { r->x = a->x + s; r->y = a->y + s; }\
-VM_API void m##sub(m *r, const m *a, const m *b) { r->x = a->x - b->x; r->y = a->y - b->y; }\
-VM_API void m##subc(m *r, const m *a, t s) { r->x = a->x - s; r->y = a->y - s; }\
-VM_API void m##mul(m *r, const m *a, const m *b) { r->x = a->x * b->x; r->y = a->y * b->y; }\
-VM_API void m##mulc(m *r, const m *a, t s) { r->x = a->x * s; r->y = a->y * s; }\
-VM_API void m##div(m *r, const m *a, const m *b) { r->x = a->x / b->x; r->y = a->y / b->y; }\
-VM_API void m##divc(m *r, const m *a, t s) { r->x = a->x / s; r->y = a->y / s; }
+VM_API m *m##set(m *a, t x, t y) { a->x = x; a->y = y; return a; }\
+VM_API m *m##sets(m *a, t s) { a->x = a->y = s; return a; }\
+VM_API m *m##add(m *r, const m *a, const m *b) { r->x = a->x + b->x; r->y = a->y + b->y; return r; }\
+VM_API m *m##addc(m *r, const m *a, t s) { r->x = a->x + s; r->y = a->y + s; return r; }\
+VM_API m *m##sub(m *r, const m *a, const m *b) { r->x = a->x - b->x; r->y = a->y - b->y; return r; }\
+VM_API m *m##subc(m *r, const m *a, t s) { r->x = a->x - s; r->y = a->y - s; return r; }\
+VM_API m *m##mul(m *r, const m *a, const m *b) { r->x = a->x * b->x; r->y = a->y * b->y; return r; }\
+VM_API m *m##mulc(m *r, const m *a, t s) { r->x = a->x * s; r->y = a->y * s; return r; }\
+VM_API m *m##div(m *r, const m *a, const m *b) { r->x = a->x / b->x; r->y = a->y / b->y; return r; }\
+VM_API m *m##divc(m *r, const m *a, t s) { r->x = a->x / s; r->y = a->y / s; return r; }
 #define VM_VEC2S_IMPL(m,t)VM_VEC2_IMPL(m,t)\
-VM_API void m##neg(m *r, const m *a) { r->x = -a->x; r->y = -a->y; }\
-VM_API void m##abs(m *r, const m *a) { r->x = VABS(a->x); r->y = VABS(a->y); }
+VM_API m *m##neg(m *r, const m *a) { r->x = -a->x; r->y = -a->y; return r; }\
+VM_API m *m##abs(m *r, const m *a) { r->x = VABS(a->x); r->y = VABS(a->y); return r; }
 #define VM_VEC2F_IMPL(m,t)VM_VEC2S_IMPL(m,t)VM_VECF_IMPL(m,t)\
 VM_API int m##eeq(const m *a, const m *b, t epsilon) { t xd = a->x - b->x, yd = a->y - b->y; return VABS(xd) <= epsilon && VABS(yd) <= epsilon; }\
 VM_API t m##dot(const m *a, const m *b) { return a->x * b->x + a->y * b->y; }
@@ -719,9 +719,9 @@ VM_VEC2F_IMPL(dvec2, double)
 VM_VEC2S_IMPL(ivec2, int)
 VM_VEC2_IMPL(uvec2, unsigned)
 
-VM_API void quatset(quat *q, float x, float y, float z, float w) { vec4set(&q->v, x, y, z, w); }
-VM_API void quatseta(quat *q, float x, float y, float z) { vec4set(&q->v, x, y, z, 1.0f); }
-VM_API void quatsetv(quat *q, const vec3 *v)
+VM_API quat *quatset(quat *q, float x, float y, float z, float w) { vec4set(&q->v, x, y, z, w); return q; }
+VM_API quat *quatseta(quat *q, float x, float y, float z) { vec4set(&q->v, x, y, z, 1.0f); return q; }
+VM_API quat *quatsetv(quat *q, const vec3 *v)
 {
 	vec3 c, s, h;
 	vec3mulc(&h, v, 0.5f);
@@ -731,21 +731,23 @@ VM_API void quatsetv(quat *q, const vec3 *v)
 	q->y = c.x * s.y * c.z + s.x * c.y * s.z;
 	q->z = c.x * c.y * s.z - s.x * s.y * c.z;
 	q->w = c.x * c.y * c.z + s.x * s.y * s.z;
+	return q;
 }
-VM_API void quatclr(quat *q) { vec4clr(&q->v); }
+VM_API quat *quatclr(quat *q) { vec4clr(&q->v); return q; }
 
-VM_API void quatneg(quat *r, const quat *q) { vec4neg(&r->v, &q->v); }
-VM_API void quatadd(quat *r, const quat *a, const quat *b) { vec4add(&r->v, &a->v, &b->v); }
-VM_API void quatsub(quat *r, const quat *a, const quat *b) { vec4sub(&r->v, &a->v, &b->v); }
-VM_API void quatmul(quat *r, const quat *a, const quat *b)
+VM_API quat *quatneg(quat *r, const quat *q) { vec4neg(&r->v, &q->v); return r; }
+VM_API quat *quatadd(quat *r, const quat *a, const quat *b) { vec4add(&r->v, &a->v, &b->v); return r; }
+VM_API quat *quatsub(quat *r, const quat *a, const quat *b) { vec4sub(&r->v, &a->v, &b->v); return r; }
+VM_API quat *quatmul(quat *r, const quat *a, const quat *b)
 {
 	float x = a->w * b->x + a->x * b->w + a->y * b->z - a->z * b->y;
 	float y = a->w * b->y + a->y * b->w + a->z * b->x - a->x * b->z;
 	float z = a->w * b->z + a->z * b->w + a->x * b->y - a->y * b->x;
 	float w = a->w * b->w - a->x * b->x - a->y * b->y - a->z * b->z;
 	r->x = x; r->y = y; r->z = z; r->w = w;
+	return r;
 }
-VM_API void quatmulv(vec3 *r, const quat *q, const vec3 *v)
+VM_API vec3 *quatmulv(vec3 *r, const quat *q, const vec3 *v)
 {
 	vec3 uv, uuv;
 	vec3cross(&uv, &q->xyz, v);
@@ -754,18 +756,19 @@ VM_API void quatmulv(vec3 *r, const quat *q, const vec3 *v)
 	vec3add(r, r, &uuv);
 	vec3mulc(r, r, 2.0f);
 	vec3add(r, r, v);
+	return r;
 }
-VM_API void quatmulc(quat *r, const quat *q, float s) { vec4mulc(&r->v, &q->v, s); }
-VM_API void quatdivc(quat *r, const quat *q, float s) { vec4divc(&r->v, &q->v, s); }
+VM_API quat *quatmulc(quat *r, const quat *q, float s) { vec4mulc(&r->v, &q->v, s); return r; }
+VM_API quat *quatdivc(quat *r, const quat *q, float s) { vec4divc(&r->v, &q->v, s); return r; }
 
 VM_API int quateq(const quat *a, const quat *b) { return vec4eq(&a->v, &b->v); }
 VM_API int quateeq(const quat *a, const quat *b, float epsilon) { return vec4eeq(&a->v, &b->v, epsilon); }
 
-VM_API void quatconjugate(quat *r, const quat *q) { r->x = -q->x; r->y = -q->y; r->z = -q->z; r->w = q->w; }
+VM_API quat *quatconjugate(quat *r, const quat *q) { r->x = -q->x; r->y = -q->y; r->z = -q->z; r->w = q->w; return r; }
 VM_API float quatdot(const quat *a, const quat *b) { return vec4dot(&a->v, &b->v); }
 VM_API float quatlen(const quat *q) { return vec4length(&q->v); }
-VM_API void quatnormalize(quat *r, const quat *q) { vec4normalize(&r->v, &q->v); }
-VM_API void quatinverse(quat *r, const quat *q) { quatconjugate(r, q); quatdivc(r, q, quatdot(q, q)); }
+VM_API quat *quatnormalize(quat *r, const quat *q) { vec4normalize(&r->v, &q->v); return r; }
+VM_API quat *quatinverse(quat *r, const quat *q) { quatconjugate(r, q); quatdivc(r, q, quatdot(q, q)); return r; }
 
 VM_API float quatpitch(const quat *q)
 {
@@ -787,11 +790,12 @@ VM_API float quatyaw(const quat *q)
 	return vm_asinf(VCLAMP(r, -1.0, 1.0));
 }
 
-VM_API void quateulerangles(vec3 *eulerres, const quat *q)
+VM_API vec3 *quateulerangles(vec3 *eulerres, const quat *q)
 {
 	eulerres->x = quatpitch(q);
 	eulerres->y = quatyaw(q);
 	eulerres->z = quatroll(q);
+	return eulerres;
 }
 VM_API float quatangle(const quat *q)
 {
@@ -800,23 +804,25 @@ VM_API float quatangle(const quat *q)
 	a = vm_asinf(vm_sqrtf(vec3dot(&q->xyz, &q->xyz))) * 2.0f;
 	return q->w < 0.0f ? (float)M_PI * 2.0f - a : a;
 }
-VM_API void quataxis(const quat *q, vec3 *v)
+VM_API vec3 *quataxis(vec3 *axis, const quat *q)
 {
 	float s = 1.0f - q->w * q->w;
-	if (s <= 0.0f) vec3set(v, 0.0f, 0.0f, 1.0f);
+	if (s <= 0.0f) vec3set(axis, 0.0f, 0.0f, 1.0f);
 	else {
 		s = 1.0f / vm_sqrtf(s);
-		vec3set(v, q->x * s, q->y * s, q->z * s);
+		vec3set(axis, q->x * s, q->y * s, q->z * s);
 	}
+	return axis;
 }
-VM_API void quatangleaxis(quat *r, const vec3 *v, float rad)
+VM_API quat *quatangleaxis(quat *r, const vec3 *v, float rad)
 {
 	vec3 ra;
 	float h = rad * 0.5f;
 	vec3mulc(&ra, v, vm_cosf(h));
 	quatset(r, ra.x, ra.y, ra.z, vm_sinf(h));
+	return r;
 }
-VM_API void quatrotate(vec3 *torot, const quat *q)
+VM_API vec3 *quatrotate(vec3 *torot, const quat *q)
 {
 	vec3 dc, wm, fc;
 	vec3cross(&dc, &q->xyz, torot);
@@ -825,46 +831,54 @@ VM_API void quatrotate(vec3 *torot, const quat *q)
 	vec3cross(&fc, &q->xyz, &dc);
 	vec3add(&wm, &wm, &fc);
 	vec3add(torot, torot, &wm);
+	return torot;
 }
 
-VM_API void mat4sets(mat4 *r, float s)
+VM_API mat4 *mat4sets(mat4 *r, float s)
 {
 	int i, j;
 	for (i = 0; i < 4; ++i) for (j = 0; j < 4; ++j) r->n[i][j] = i == j ? s : 0;
+	return r;
 }
-VM_API void mat4setv(mat4 *r, const vec4 *a, const vec4 *b, const vec4 *c, const vec4 *d)
+VM_API mat4 *mat4setv(mat4 *r, const vec4 *a, const vec4 *b, const vec4 *c, const vec4 *d)
 {
 	r->v[0] = *a;
 	r->v[1] = *b;
 	r->v[2] = *c;
 	r->v[3] = *d;
+	return r;
 }
-VM_API void mat4clr(mat4 *m)
+VM_API mat4 *mat4clr(mat4 *m)
 {
 	mat4sets(m, 1.0f);
+	return m;
 }
 
-VM_API void mat4add(mat4 *r, const mat4 *a, const mat4 *b)
+VM_API mat4 *mat4add(mat4 *r, const mat4 *a, const mat4 *b)
 {
 	int i;
 	for (i = 0; i < 16; ++i) r->d[i] = a->d[i] + b->d[i];
+	return r;
 }
-VM_API void mat4addc(mat4 *r, const mat4 *m, float s)
+VM_API mat4 *mat4addc(mat4 *r, const mat4 *m, float s)
 {
 	int i;
 	for (i = 0; i < 16; ++i) r->d[i] = m->d[i] + s;
+	return r;
 }
-VM_API void mat4sub(mat4 *r, const mat4 *a, const mat4 *b)
+VM_API mat4 *mat4sub(mat4 *r, const mat4 *a, const mat4 *b)
 {
 	int i;
 	for (i = 0; i < 16; ++i) r->d[i] = a->d[i] - b->d[i];
+	return r;
 }
-VM_API void mat4subc(mat4 *r, const mat4 *m, float s)
+VM_API mat4 *mat4subc(mat4 *r, const mat4 *m, float s)
 {
 	int i;
 	for (i = 0; i < 16; ++i) r->d[i] = m->d[i] - s;
+	return r;
 }
-VM_API void mat4mul(mat4 *r, const mat4 *a, const mat4 *b)
+VM_API mat4 *mat4mul(mat4 *r, const mat4 *a, const mat4 *b)
 {
 	mat4 tmp;
 	vec4 t1, t2, t3;
@@ -902,21 +916,25 @@ VM_API void mat4mul(mat4 *r, const mat4 *a, const mat4 *b)
 	vec4add(&tmp.v[3], &tmp.v[3], &t3);
 
 	*r = tmp;
+	return r;
 }
-VM_API void mat4mulc(mat4 *r, const mat4 *m, float s)
+VM_API mat4 *mat4mulc(mat4 *r, const mat4 *m, float s)
 {
 	int i;
 	for (i = 0; i < 16; ++i) r->d[i] = m->d[i] * s;
+	return r;
 }
-VM_API void mat4div(mat4 *r, const mat4 *a, const mat4 *b)
+VM_API mat4 *mat4div(mat4 *r, const mat4 *a, const mat4 *b)
 {
 	mat4inverse(r, b);
 	mat4mul(r, a, r);
+	return r;
 }
-VM_API void mat4divc(mat4 *r, const mat4 *m, float s)
+VM_API mat4 *mat4divc(mat4 *r, const mat4 *m, float s)
 {
 	int i;
 	for (i = 0; i < 16; ++i) r->d[i] = m->d[i] / s;
+	return r;
 }
 int mat4eq(const mat4 *a, const mat4 *b, float epsilon)
 {
@@ -928,20 +946,23 @@ int mat4eq(const mat4 *a, const mat4 *b, float epsilon)
 	return 1;
 }
 
-VM_API void mat4compmult(mat4 *r, const mat4 *a, const mat4 *b)
+VM_API mat4 *mat4compmult(mat4 *r, const mat4 *a, const mat4 *b)
 {
 	int i;
 	for (i = 0; i < 16; ++i) r->d[i] = a->d[i] * b->d[i];
+	return r;
 }
-VM_API void mat4compdiv(mat4 *r, const mat4 *a, const mat4 *b)
+VM_API mat4 *mat4compdiv(mat4 *r, const mat4 *a, const mat4 *b)
 {
 	int i;
 	for (i = 0; i < 16; ++i) r->d[i] = a->d[i] / b->d[i];
+	return r;
 }
-VM_API void mat4outerproduct(mat4 *r, const vec4 *c, const vec4 *vr)
+VM_API mat4 *mat4outerproduct(mat4 *r, const vec4 *c, const vec4 *vr)
 {
 	int i;
 	for (i = 0; i < 4; ++i) vec4mulc(&r->v[i], c, vr->d[i]);
+	return r;
 }
 VM_API float mat4determinant(const mat4 *m)
 {
@@ -962,14 +983,15 @@ VM_API float mat4determinant(const mat4 *m)
 
 	return m->n[0][0] * dc.d[0] + m->n[0][1] * dc.d[1] + m->n[0][2] * dc.d[2] + m->n[0][3] * dc.d[3];
 }
-VM_API void mat4transpose(mat4 *r, const mat4 *m)
+VM_API mat4 *mat4transpose(mat4 *r, const mat4 *m)
 {
 	int i, j;
 	mat4 tmp = MAT4S(0.0f);
 	for (i = 0; i < 4; ++i) for (j = 0; j < 4; ++j) tmp.n[i][j] = m->n[j][i];
 	*r = tmp;
+	return r;
 }
-VM_API void mat4inverse(mat4 *r, const mat4 *m)
+VM_API mat4 *mat4inverse(mat4 *r, const mat4 *m)
 {
 	float cf00 = m->n[2][2] * m->n[3][3] - m->n[3][2] * m->n[2][3];
 	float cf02 = m->n[1][2] * m->n[3][3] - m->n[3][2] * m->n[1][3];
@@ -1046,9 +1068,10 @@ VM_API void mat4inverse(mat4 *r, const mat4 *m)
 	vec4mul(&d0, &m->v[0], &r0);
 
 	mat4mulc(r, &inv, 1.0f / (d0.x + d0.y + d0.z + d0.w));
+	return r;
 }
 
-VM_API void mat4translate(mat4 *r, const mat4 *m, const vec3 *v)
+VM_API mat4 *mat4translate(mat4 *r, const mat4 *m, const vec3 *v)
 {
 	vec4 t1, t2;
 	mat4 tmp = *m;
@@ -1059,8 +1082,9 @@ VM_API void mat4translate(mat4 *r, const mat4 *m, const vec3 *v)
 	vec4add(&tmp.v[3], &tmp.v[3], &t1);
 	vec4add(&tmp.v[3], &tmp.v[3], &m->v[3]);
 	*r = tmp;
+	return r;
 }
-VM_API void mat4rotate(mat4 *r, const mat4 *m, float radians, const vec3 *v)
+VM_API mat4 *mat4rotate(mat4 *r, const mat4 *m, float radians, const vec3 *v)
 {
 	float c = vm_cosf(radians);
 	float s = vm_sinf(radians);
@@ -1105,21 +1129,24 @@ VM_API void mat4rotate(mat4 *r, const mat4 *m, float radians, const vec3 *v)
 
 	tmp.v[3] = m->v[3];
 	*r = tmp;
+	return r;
 }
-VM_API void mat4scale(mat4 *r, const mat4 *m, const vec3 *v)
+VM_API mat4 *mat4scale(mat4 *r, const mat4 *m, const vec3 *v)
 {
 	vec4mulc(&r->v[0], &m->v[0], v->x);
 	vec4mulc(&r->v[1], &m->v[1], v->y);
 	vec4mulc(&r->v[2], &m->v[2], v->z);
 	r->v[3] = m->v[3];
+	return r;
 }
 
-VM_API void mat4positionof(const mat4 *m, vec3 *v)
+VM_API vec3 *mat4positionof(const mat4 *m, vec3 *v)
 {
 	*v = m->v[3].xyz;
+	return v;
 }
 
-VM_API void mat4rotationof(const mat4 *r, vec3 *v)
+VM_API vec3 *mat4rotationof(const mat4 *r, vec3 *v)
 {
 	mat4 m;
 	int i;
@@ -1137,15 +1164,17 @@ VM_API void mat4rotationof(const mat4 *r, vec3 *v)
 	}
 
 	vec3mulc(v, v, (float)M_DEG);
+	return v;
 }
-VM_API void mat4scaleof(const mat4 *m, vec3 *v)
+VM_API vec3 *mat4scaleof(const mat4 *m, vec3 *v)
 {
 	v->x = vec3length(&m->v[0].xyz);
 	v->y = vec3length(&m->v[1].xyz);
 	v->z = vec3length(&m->v[2].xyz);
+	return v;
 }
 
-VM_API void mat4lookat(mat4 *m, const vec3 *campos, const vec3 *targetpos, const vec3 *up)
+VM_API mat4 *mat4lookat(mat4 *m, const vec3 *campos, const vec3 *targetpos, const vec3 *up)
 {
 	vec3 f, s, u;
 	vec3sub(&f, targetpos, campos);
@@ -1157,8 +1186,9 @@ VM_API void mat4lookat(mat4 *m, const vec3 *campos, const vec3 *targetpos, const
 	vec4set(&m->v[1], s.y, u.y, -f.y, 0);
 	vec4set(&m->v[2], s.z, u.z, -f.z, 0);
 	vec4set(&m->v[3], -vec3dot(&s, campos), -vec3dot(&u, campos), vec3dot(&f, campos), 1.0f);
+	return m;
 }
-VM_API void mat4perspective(mat4 *m, float fovy, float aspect, float znear, float zfar)
+VM_API mat4 *mat4perspective(mat4 *m, float fovy, float aspect, float znear, float zfar)
 {
 	float t = vm_tanf(fovy * 0.5f), r = zfar - znear;
 	mat4sets(m, 0);
@@ -1167,8 +1197,9 @@ VM_API void mat4perspective(mat4 *m, float fovy, float aspect, float znear, floa
 	m->n[2][2] = -(zfar + znear) / r;
 	m->n[2][3] = -1.0f;
 	m->n[3][2] = -(2.0f * zfar * znear) / r;
+	return m;
 }
-VM_API void mat4orthographic(mat4 *m, float left, float right, float bottom, float top, float znear, float zfar)
+VM_API mat4 *mat4orthographic(mat4 *m, float left, float right, float bottom, float top, float znear, float zfar)
 {
 	float r = zfar - znear;
 	mat4sets(m, 1.0f);
@@ -1178,6 +1209,7 @@ VM_API void mat4orthographic(mat4 *m, float left, float right, float bottom, flo
 	m->n[3][0] = -(right + left) / (right - left);
 	m->n[3][1] = -(top + bottom) / (top - bottom);
 	m->n[3][2] = -(zfar + znear) / r;
+	return m;
 }
 
 /* ---------- Random number generation ---------- */
