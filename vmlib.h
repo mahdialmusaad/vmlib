@@ -303,6 +303,7 @@ VM_API void quatconjugate(quat *r, const quat *q);
 VM_API float quatdot(const quat *a, const quat *b);
 VM_API float quatlen(const quat *q);
 VM_API void quatnormalize(quat *r, const quat *q);
+VM_API void quatinverse(quat *r, const quat *q);
 
 VM_API float quatpitch(const quat *q);
 VM_API float quatroll(const quat *q);
@@ -725,6 +726,7 @@ VM_API void quatconjugate(quat *r, const quat *q) { r->x = -q->x; r->y = -q->y; 
 VM_API float quatdot(const quat *a, const quat *b) { return vec4dot(&a->v, &b->v); }
 VM_API float quatlen(const quat *q) { return vec4length(&q->v); }
 VM_API void quatnormalize(quat *r, const quat *q) { vec4normalize(&r->v, &q->v); }
+VM_API void quatinverse(quat *r, const quat *q) { quatconjugate(r, q); quatdivc(r, q, quatdot(q, q)); }
 
 VM_API float quatpitch(const quat *q)
 {
