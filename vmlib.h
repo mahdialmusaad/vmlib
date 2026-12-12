@@ -264,10 +264,28 @@ VM_VEC2_DEF(uvec2, unsigned)
 # define VEC2(a,b) {{a,b}}
 # define VEC3(a,b,c) {{a,b,c}}
 # define VEC4(a,b,c,d) {{a,b,c,d}}
+# define DVEC2(a,b) {{a,b}}
+# define DVEC3(a,b,c) {{a,b,c}}
+# define DVEC4(a,b,c,d) {{a,b,c,d}}
+# define IVEC2(a,b) {{a,b}}
+# define IVEC3(a,b,c) {{a,b,c}}
+# define IVEC4(a,b,c,d) {{a,b,c,d}}
+# define UVEC2(a,b) {{a,b}}
+# define UVEC3(a,b,c) {{a,b,c}}
+# define UVEC4(a,b,c,d) {{a,b,c,d}}
 #else
 # define VEC2(a,b) (vec2){{a,b}}
 # define VEC3(a,b,c) (vec3){{a,b,c}}
 # define VEC4(a,b,c,d) (vec4){{a,b,c,d}}
+# define DVEC2(a,b) (dvec2){{a,b}}
+# define DVEC3(a,b,c) (dvec3){{a,b,c}}
+# define DVEC4(a,b,c,d) (dvec4){{a,b,c,d}}
+# define IVEC2(a,b) (ivec2){{a,b}}
+# define IVEC3(a,b,c) (ivec3){{a,b,c}}
+# define IVEC4(a,b,c,d) (ivec4){{a,b,c,d}}
+# define UVEC2(a,b) (uvec2){{a,b}}
+# define UVEC3(a,b,c) (uvec3){{a,b,c}}
+# define UVEC4(a,b,c,d) (uvec4){{a,b,c,d}}
 #endif
 
 #define VEC2S(x) VEC2(x,x)
@@ -276,6 +294,27 @@ VM_VEC2_DEF(uvec2, unsigned)
 #define VEC2I VEC2S(0)
 #define VEC3I VEC3S(0)
 #define VEC4I VEC4S(0)
+
+#define DVEC2S(x) DVEC2(x,x)
+#define DVEC3S(x) DVEC3(x,x,x)
+#define DVEC4S(x) DVEC4(x,x,x,x)
+#define DVEC2I DVEC2S(0)
+#define DVEC3I DVEC3S(0)
+#define DVEC4I DVEC4S(0)
+
+#define IVEC2S(x) IVEC2(x,x)
+#define IVEC3S(x) IVEC3(x,x,x)
+#define IVEC4S(x) IVEC4(x,x,x,x)
+#define IVEC2I IVEC2S(0)
+#define IVEC3I IVEC3S(0)
+#define IVEC4I IVEC4S(0)
+
+#define UVEC2S(x) UVEC2(x,x)
+#define UVEC3S(x) UVEC3(x,x,x)
+#define UVEC4S(x) UVEC4(x,x,x,x)
+#define UVEC2I UVEC2S(0)
+#define UVEC3I UVEC3S(0)
+#define UVEC4I UVEC4S(0)
 
 /* Quaternion definition. Same memory layout as vec4. */
 
