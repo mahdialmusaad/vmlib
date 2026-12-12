@@ -216,10 +216,11 @@ VM_API void m##mul(m *r, const m *a, const m *b);\
 VM_API void m##mulc(m *r, const m *a, t s);\
 VM_API void m##div(m *r, const m *a, const m *b);\
 VM_API void m##divc(m *r, const m *a, t s);\
-VM_API void m##neg(m *r, const m *a);\
-VM_API void m##abs(m *r, const m *a);\
 VM_API int m##eq(const m *a, const m *b);
-#define VM_VECF_DEF(m,t) VM_VEC_DEF(m,t)\
+#define VM_VECS_DEF(m,t)VM_VEC_DEF(m,t)\
+VM_API void m##neg(m *r, const m *a);\
+VM_API void m##abs(m *r, const m *a);
+#define VM_VECF_DEF(m,t)VM_VEC_DEF(m,t)\
 VM_API int m##eeq(const m *a, const m *b, t epsilon);\
 VM_API t m##length(const m *a);\
 VM_API t m##distance(const m *a, const m *b);\
@@ -236,24 +237,27 @@ VM_API void m##refract(m *r, const m *i, const m *n, t eta);
 
 #define VM_VEC4F_DEF(m,t)VM_VEC4_SET(m,t)VM_VECF_DEF(m,t)
 #define VM_VEC4_DEF(m,t)VM_VEC4_SET(m,t)VM_VEC_DEF(m,t)
-#define VM_VEC3F_DEF(m,t)VM_VEC3_SET(m,t)VM_VECF_DEF(m,t)VM_API void m##cross(m *r, const m *a, const m *b);
+#define VM_VEC4S_DEF(m,t)VM_VEC4_SET(m,t)VM_VECS_DEF(m,t)
+#define VM_VEC3F_DEF(m,t)VM_VEC3_SET(m,t)VM_VECF_DEF(m,t) VM_API void m##cross(m *r, const m *a, const m *b);
 #define VM_VEC3_DEF(m,t)VM_VEC3_SET(m,t)VM_VEC_DEF(m,t)
+#define VM_VEC3S_DEF(m,t)VM_VEC3_SET(m,t)VM_VECS_DEF(m,t)
 #define VM_VEC2F_DEF(m,t)VM_VEC2_SET(m,t)VM_VECF_DEF(m,t)
+#define VM_VEC2S_DEF(m,t)VM_VEC2_SET(m,t)VM_VECS_DEF(m,t)
 #define VM_VEC2_DEF(m,t)VM_VEC2_SET(m,t)VM_VEC_DEF(m,t)
 
 VM_VEC4F_DEF(vec4, float)
 VM_VEC4F_DEF(dvec4, double)
-VM_VEC4_DEF(ivec4, int)
+VM_VEC4S_DEF(ivec4, int)
 VM_VEC4_DEF(uvec4, unsigned)
 
 VM_VEC3F_DEF(vec3, float)
 VM_VEC3F_DEF(dvec3, double)
-VM_VEC3_DEF(ivec3, int)
+VM_VEC3S_DEF(ivec3, int)
 VM_VEC3_DEF(uvec3, unsigned)
 
 VM_VEC2F_DEF(vec2, float)
 VM_VEC2F_DEF(dvec2, double)
-VM_VEC2_DEF(ivec2, int)
+VM_VEC2S_DEF(ivec2, int)
 VM_VEC2_DEF(uvec2, unsigned)
 
 #if VM_CVER == 198900L
@@ -597,8 +601,7 @@ static VM_ATTRIBCONST double vm_atan2(double y, double x)
 
 #define VM_VEC_IMPL(m,t)\
 VM_API void m##clr(m *a) { m##sets(a, 0); }\
-VM_API int m##eq(const m *a, const m *b) { return vm_memcmp(a, b, sizeof *a) == 0; }\
-VM_API void m##neg(m *r, const m *a) { m##mulc(r, a, (t)-1); }
+VM_API int m##eq(const m *a, const m *b) { return vm_memcmp(a, b, sizeof *a) == 0; }
 #define VM_VECF_IMPL(m,t)\
 VM_API t m##length(const m *a) { return (t)vm_sqrt((double)m##dot(a,a)); }\
 VM_API t m##distance(const m *a, const m *b) { m c; m##sub(&c, a, b); return m##length(&c); }\
@@ -618,9 +621,11 @@ VM_API void m##subc(m *r, const m *a, t s) { r->x = a->x - s; r->y = a->y - s; r
 VM_API void m##mul(m *r, const m *a, const m *b) { r->x = a->x * b->x; r->y = a->y * b->y; r->z = a->z * b->z; r->w = a->w * b->w; }\
 VM_API void m##mulc(m *r, const m *a, t s) { r->x = a->x * s; r->y = a->y * s; r->z = a->z * s; r->w = a->w * s; }\
 VM_API void m##div(m *r, const m *a, const m *b) { r->x = a->x / b->x; r->y = a->y / b->y; r->z = a->z / b->z; r->w = a->w / b->w; }\
-VM_API void m##divc(m *r, const m *a, t s) { r->x = a->x / s; r->y = a->y / s; r->z = a->z / s; r->w = a->w / s; }\
+VM_API void m##divc(m *r, const m *a, t s) { r->x = a->x / s; r->y = a->y / s; r->z = a->z / s; r->w = a->w / s; }
+#define VM_VEC4S_IMPL(m,t)VM_VEC4_IMPL(m,t)\
+VM_API void m##neg(m *r, const m *a) { r->x = -a->x; r->y = -a->y; r->z = -a->z; r->w = -a->w; }\
 VM_API void m##abs(m *r, const m *a) { r->x = VABS(a->x); r->y = VABS(a->y); r->z = VABS(a->z); r->w = VABS(a->w); }
-#define VM_VEC4F_IMPL(m,t)VM_VEC4_IMPL(m,t)VM_VECF_IMPL(m,t)\
+#define VM_VEC4F_IMPL(m,t)VM_VEC4S_IMPL(m,t)VM_VECF_IMPL(m,t)\
 VM_API int m##eeq(const m *a, const m *b, t epsilon) { t xd = a->x - b->x, yd = a->y - b->y, zd = a->z - b->z, wd = a->w - b->w; return VABS(xd) <= epsilon && VABS(yd) <= epsilon && VABS(zd) <= epsilon && VABS(wd) <= epsilon; }\
 VM_API t m##dot(const m *a, const m *b) { return a->x * b->x + a->y * b->y + a->z * b->z + a->w * b->w; }
 #define VM_VEC3_IMPL(m,t)VM_VEC_IMPL(m,t)\
@@ -633,9 +638,11 @@ VM_API void m##subc(m *r, const m *a, t s) { r->x = a->x - s; r->y = a->y - s; r
 VM_API void m##mul(m *r, const m *a, const m *b) { r->x = a->x * b->x; r->y = a->y * b->y; r->z = a->z * b->z; }\
 VM_API void m##mulc(m *r, const m *a, t s) { r->x = a->x * s; r->y = a->y * s; r->z = a->z * s; }\
 VM_API void m##div(m *r, const m *a, const m *b) { r->x = a->x / b->x; r->y = a->y / b->y; r->z = a->z / b->z; }\
-VM_API void m##divc(m *r, const m *a, t s) { r->x = a->x / s; r->y = a->y / s; r->z = a->z / s; }\
+VM_API void m##divc(m *r, const m *a, t s) { r->x = a->x / s; r->y = a->y / s; r->z = a->z / s; }
+#define VM_VEC3S_IMPL(m,t)VM_VEC3_IMPL(m,t)\
+VM_API void m##neg(m *r, const m *a) { r->x = -a->x; r->y = -a->y; r->z = -a->z; }\
 VM_API void m##abs(m *r, const m *a) { r->x = VABS(a->x); r->y = VABS(a->y); r->z = VABS(a->z); }
-#define VM_VEC3F_IMPL(m,t)VM_VEC3_IMPL(m,t)VM_VECF_IMPL(m,t)\
+#define VM_VEC3F_IMPL(m,t)VM_VEC3S_IMPL(m,t)VM_VECF_IMPL(m,t)\
 VM_API int m##eeq(const m *a, const m *b, t epsilon) { t xd = a->x - b->x, yd = a->y - b->y, zd = a->z - b->z; return VABS(xd) <= epsilon && VABS(yd) <= epsilon && VABS(zd) <= epsilon; }\
 VM_API void m##cross(m *r, const m *a, const m *b) { m##set(r, a->y*b->z - a->z*b->y, a->z*b->x - a->x*b->z, a->x*b->y - a->y*b->x); }\
 VM_API t m##dot(const m *a, const m *b) { return a->x * b->x + a->y * b->y + a->z * b->z; }
@@ -649,25 +656,27 @@ VM_API void m##subc(m *r, const m *a, t s) { r->x = a->x - s; r->y = a->y - s; }
 VM_API void m##mul(m *r, const m *a, const m *b) { r->x = a->x * b->x; r->y = a->y * b->y; }\
 VM_API void m##mulc(m *r, const m *a, t s) { r->x = a->x * s; r->y = a->y * s; }\
 VM_API void m##div(m *r, const m *a, const m *b) { r->x = a->x / b->x; r->y = a->y / b->y; }\
-VM_API void m##divc(m *r, const m *a, t s) { r->x = a->x / s; r->y = a->y / s; }\
+VM_API void m##divc(m *r, const m *a, t s) { r->x = a->x / s; r->y = a->y / s; }
+#define VM_VEC2S_IMPL(m,t)VM_VEC2_IMPL(m,t)\
+VM_API void m##neg(m *r, const m *a) { r->x = -a->x; r->y = -a->y; }\
 VM_API void m##abs(m *r, const m *a) { r->x = VABS(a->x); r->y = VABS(a->y); }
-#define VM_VEC2F_IMPL(m,t)VM_VEC2_IMPL(m,t)VM_VECF_IMPL(m,t)\
+#define VM_VEC2F_IMPL(m,t)VM_VEC2S_IMPL(m,t)VM_VECF_IMPL(m,t)\
 VM_API int m##eeq(const m *a, const m *b, t epsilon) { t xd = a->x - b->x, yd = a->y - b->y; return VABS(xd) <= epsilon && VABS(yd) <= epsilon; }\
 VM_API t m##dot(const m *a, const m *b) { return a->x * b->x + a->y * b->y; }
 
 VM_VEC4F_IMPL(vec4, float)
 VM_VEC4F_IMPL(dvec4, double)
-VM_VEC4_IMPL(ivec4, int)
+VM_VEC4S_IMPL(ivec4, int)
 VM_VEC4_IMPL(uvec4, unsigned)
 
 VM_VEC3F_IMPL(vec3, float)
 VM_VEC3F_IMPL(dvec3, double)
-VM_VEC3_IMPL(ivec3, int)
+VM_VEC3S_IMPL(ivec3, int)
 VM_VEC3_IMPL(uvec3, unsigned)
 
 VM_VEC2F_IMPL(vec2, float)
 VM_VEC2F_IMPL(dvec2, double)
-VM_VEC2_IMPL(ivec2, int)
+VM_VEC2S_IMPL(ivec2, int)
 VM_VEC2_IMPL(uvec2, unsigned)
 
 VM_API void quatset(quat *q, float x, float y, float z, float w) { vec4set(&q->v, x, y, z, w); }
