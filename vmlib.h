@@ -220,7 +220,7 @@ VM_API int m##eq(const m *a, const m *b);
 #define VM_VECS_DEF(m,t)VM_VEC_DEF(m,t)\
 VM_API m *m##neg(m *r, const m *a);\
 VM_API m *m##abs(m *r, const m *a);
-#define VM_VECF_DEF(m,t)VM_VEC_DEF(m,t)\
+#define VM_VECF_DEF(m,t)VM_VECS_DEF(m,t)\
 VM_API int m##eeq(const m *a, const m *b, t epsilon);\
 VM_API t m##length(const m *a);\
 VM_API t m##distance(const m *a, const m *b);\
