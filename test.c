@@ -39,6 +39,7 @@ static void testvec(void)
 	float v4_2li[4] = { 2.0f, 2.0f, 2.0f, 2.0f };
 	vec3 v3 = VEC3(2.0f, 3.0f, 4.0f), v3b = VEC3(5.0f, 6.0f, 7.0f), v3_c = VEC3(-3.0f, 6.0f, -3.0f), v3r = VEC3(-1.0f, 1.0f, 0.0f), v3n = VEC3(1.0f, 0.0f, 0.0f), v3rr = VEC3(1.0f, 1.0f, 0.0f);
 	vec3 v3fi = VEC3(1.0f, 2.0f, 3.0f), v3fn = VEC3(0.0f, 1.0f, 0.0f), v3fr = VEC3(1.0f, -2.0f, 3.0f);
+	vec3 v3abs = VEC3(-1.0f, 2.0f, -3.0f), v3abr = VEC3(1.0f, 2.0f, 3.0f);
 	vec2 v2 = VEC2(8.0f, 6.0f), v2n = VEC2(0.8f, 0.6f), v2o = VEC2(16.0f, 12.0f), v2ms = VEC2S(1.0f), v2me = VEC2I, v2mm = VEC2S(0.5f);
 	vec2 v2ff1n = VEC2(1.0f, 1.0f), v2ff1n2 = VEC2(-1.0f, -1.0f), v2ff1 = VEC2(23.0f, 45.0f), v2ff1r = VEC2(23.0f, 45.0f), v2ff2n = VEC2(1.0f, 1.0f), v2ff2 = VEC2(12.0f, 34.0f), v2ff2r = VEC2(-12.0f, -34.0f);
 	vec4 v4 = VEC4S(2.0f);
@@ -86,6 +87,7 @@ static void testvec(void)
 	EXPECT((vec2normalize(&v2, &v2), vec2eq(&v2, &v2n)));
 	EXPECT((vec2mix(&v2, &v2ms, &v2me, 0.5f), vec2eq(&v2, &v2mm)));
 
+	EXPECT((vec3abs(&v3abs, &v3abs), vec3eq(&v3abs, &v3abr)));
 	EXPECT((vec3cross(&v3, &v3, &v3b), vec3eq(&v3, &v3_c)));
 	EXPECT((vec3reflect(&v3, &v3r, &v3n), vec3eq(&v3, &v3rr)));
 	EXPECT((vec3refract(&v3, &v3fi, &v3fn, 1.0f), vec3eq(&v3, &v3fr)));

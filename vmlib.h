@@ -217,6 +217,7 @@ VM_API void m##mulc(m *r, const m *a, t s);\
 VM_API void m##div(m *r, const m *a, const m *b);\
 VM_API void m##divc(m *r, const m *a, t s);\
 VM_API void m##neg(m *r, const m *a);\
+VM_API void m##abs(m *r, const m *a);\
 VM_API int m##eq(const m *a, const m *b);
 #define VM_VECF_DEF(m,t) VM_VEC_DEF(m,t)\
 VM_API int m##eeq(const m *a, const m *b, t epsilon);\
@@ -1070,17 +1071,18 @@ VM_API void mat4positionof(const mat4 *m, vec3 *v)
 
 VM_API void mat4rotationof(const mat4 *r, vec3 *v)
 {
-	mat4 ms = *r;
-	mat4 *m = &ms;
-	for (int i = 0; i < 16; ++i) m->d[i] = r->d[i] / r->d[15];
+	mat4 m;
+	int i;
 
-	v->y = vm_asinf(VCLAMP(-m->n[0][2], -1.0f, 1.0f));
+	for (i = 0; i < 16; ++i) m.d[i] = r->d[i] / r->d[15];
+
+	v->y = vm_asinf(VCLAMP(-m.n[0][2], -1.0f, 1.0f));
 
 	if (VABS(v->y) < 1.0f) {
-		v->x = vm_atan2f(m->n[1][2], m->n[2][2]);
-		v->z = vm_atan2f(m->n[0][1], m->n[0][0]);
+		v->x = vm_atan2f(m.n[1][2], m.n[2][2]);
+		v->z = vm_atan2f(m.n[0][1], m.n[0][0]);
 	} else {
-		v->x = vm_atan2f(-m->n[2][0], m->n[1][1]);
+		v->x = vm_atan2f(-m.n[2][0], m.n[1][1]);
 		v->z = 0.0f;
 	}
 
